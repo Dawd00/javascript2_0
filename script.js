@@ -67,7 +67,39 @@
   })
 
   cw3.addEventListener("click", function () {
-    //TODO
+    //TODO Com2_1.4 - Utworzyć nowy post metodą POST
+    answer.innerHTML = '<p>Processing…</p>'
+    
+    fetch('https://jsonplaceholder.typicode.com/posts', {
+      method: 'POST',
+      body: JSON.stringify({
+        title: 'Nowy post utworzony przez użytkownika',
+        body: 'To jest treść nowego postu dodanego przez formularz.',
+        userId: 1,
+      }),
+      headers: {
+        'Content-type': 'application/json; charset=UTF-8',
+      },
+    })
+      .then(response => response.json())
+      .then(newPost => {
+        console.log(newPost)
+        return new Promise(resolve => {
+          setTimeout(() => resolve(newPost), 500)
+        })
+      })
+      .then(newPost => {
+        let html = `<h2>Dodano nowy post o ID = ${newPost.id}</h2>`
+        html += '<div style="border: 2px solid green; padding: 15px; margin: 10px 0; background-color: #e8f5e9;">'
+        html += `<h3>${newPost.title}</h3>`
+        html += `<p><strong>User ID:</strong> ${newPost.userId}</p>`
+        html += `<p>${newPost.body}</p>`
+        html += '</div>'
+        answer.innerHTML = html
+      })
+      .catch(error => {
+        answer.innerHTML = `<p style="color: red;">Błąd: ${error.message}</p>`
+      })
   })
 
 })();
