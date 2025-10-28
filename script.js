@@ -41,7 +41,29 @@
   })
 
   cw2.addEventListener("click", function () {
-    //TODO
+    //TODO Com2_1.3 - Pobrać pojedynczy post metodą GET i wyświetlić
+    answer.innerHTML = '<p>Loading…</p>'
+    
+    fetch('https://jsonplaceholder.typicode.com/posts/1')
+      .then(response => response.json())
+      .then(post => {
+        console.log(post)
+        return new Promise(resolve => {
+          setTimeout(() => resolve(post), 500)
+        })
+      })
+      .then(post => {
+        let html = '<h2>Pojedynczy post:</h2>'
+        html += '<div style="border: 1px solid #ccc; padding: 15px; margin: 10px 0;">'
+        html += `<h3>Post ${post.id}: ${post.title}</h3>`
+        html += `<p><strong>User ID:</strong> ${post.userId}</p>`
+        html += `<p>${post.body}</p>`
+        html += '</div>'
+        answer.innerHTML = html
+      })
+      .catch(error => {
+        answer.innerHTML = `<p style="color: red;">Błąd: ${error.message}</p>`
+      })
   })
 
   cw3.addEventListener("click", function () {
